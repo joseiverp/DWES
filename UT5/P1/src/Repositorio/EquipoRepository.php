@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace Inventario\Repositorio;
 
 use Inventario\Modelo\Equipo;
-use LogicException;
 use PDO;
 
 final class EquipoRepository
@@ -26,12 +25,43 @@ final class EquipoRepository
     public function listarPorCategoria(string $categoria): array
     {
         // TODO 04. Consultar el listado para una categoría y devolver las filas.
-        throw new LogicException('Completa el TODO 04 en EquipoRepository::listarPorCategoria().');
+        $stmt = $this->pdo->prepare(
+            'SELECT id, nombre FROM equipos WHERE categoria_codigo = :categoria ORDER BY id'
+        );
+        $stmt->execute(['categoria' => $categoria]);
+
+        return $stmt->fetchAll();
     }
 
     public function buscarPorId(int $id): ?Equipo
     {
         // TODO 05. Buscar por ID y, si hay una fila, convertirla en un Equipo.
-        throw new LogicException('Completa el TODO 05 en EquipoRepository::buscarPorId().');
+        $stmt = $this->pdo->prepare(
+            'SELECT e.id,
+                    e.nombre AS equipo_nombre,
+                    e.categoria_codigo,
+                    c.nombre AS categoria_nombre,
+                    u.nombre AS ubicacion_nombre,
+                    e.observaciones
+             FROM equipos AS e
+             JOIN categorias AS c ON c.codigo = e.categoria_codigo
+             JOIN ubicaciones AS u ON u.id = e.ubicacion_id
+             WHERE e.id = :id'
+        );
+        $stmt->execute(['id' => $id]);
+        $fila = $stmt->fetch();
+
+        if ($fila === false) {
+            return null;
+        }
+
+        return new Equipo(
+            (int) $fila['id'],
+            $fila['equipo_nombre'],
+            $fila['categoria_codigo'],
+            $fila['categoria_nombre'],
+            $fila['ubicacion_nombre'],
+            $fila['observaciones'],
+        );
     }
 }

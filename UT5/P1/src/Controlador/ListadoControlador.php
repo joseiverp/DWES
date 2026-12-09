@@ -17,6 +17,18 @@ final class ListadoControlador
     public function mostrar(array $consulta): void
     {
         // TODO 06. Validar la categoría, consultar el repositorio y mostrar la vista.
-        Vista::error(501, 'Completa el TODO 06 en ListadoControlador::mostrar().');
+        $categoria = $consulta['categoria'] ?? 'audio';
+        $categorias = $this->repositorio->listarCategorias();
+
+        if (!is_string($categoria) || !array_key_exists($categoria, $categorias)) {
+            Vista::error(400, 'La categoría no es válida.');
+            return;
+        }
+
+        Vista::mostrar('listado', [
+            'categorias' => $categorias,
+            'categoria' => $categoria,
+            'equipos' => $this->repositorio->listarPorCategoria($categoria),
+        ]);
     }
 }
