@@ -1,0 +1,1 @@
+tendremos qe hacer el el crud partiendo de un esquema.

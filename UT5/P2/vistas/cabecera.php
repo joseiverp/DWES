@@ -11,6 +11,13 @@ $seccion = $seccion ?? '';
 $enlacesArchivo = [
     // Añade las secciones cuando hayas creado sus entradas en public.
 ];
+
+// Conserva las secciones cuya página ya existe en public.
+$enlacesArchivo = array_filter(
+    $enlacesArchivo,
+    static fn (string $ruta): bool => is_file(__DIR__ . '/../public/' . $ruta . '.php'),
+    ARRAY_FILTER_USE_KEY
+);
 ?>
 <!doctype html>
 <html lang="es">
