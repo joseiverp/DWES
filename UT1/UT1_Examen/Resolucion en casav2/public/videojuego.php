@@ -2,11 +2,12 @@
 
 declare(strict_types=1);
 
-require_once __DIR__ . '../src/datos.php';
-require_once __DIR__ . '../src/funciones.php';
+require_once __DIR__ . '/../src/datos.php';
+require_once __DIR__ . '/../src/funciones.php';
 
 /**
  * @var array $videojuegos
+ * @var array $plataformas
  */
 
 $id = $_GET['id'] ?? 0;
@@ -76,7 +77,7 @@ $estado = $hoy < $finNovedad ? 'Novedad' : 'Catálogo';
         </dd>
 
         <dt>Puntuación</dt>
-        <dd><?= $videojuego['puntuacion'] ?? '' ?></dd>
+        <dd><?= $videojuego['puntuacion'] ?? '' ?>/10</dd>
 
         <dt>Disponible</dt>
         <dd><?= $videojuego['disponible'] === true ? 'Si' : 'No' ?></dd>

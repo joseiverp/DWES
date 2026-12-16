@@ -9,6 +9,7 @@ require_once __DIR__ . '/../src/funciones.php';
 // Poner la zona horaria
 date_default_timezone_set('Europe/Madrid');
 
+
 // 3.1. Leer parámetros
 $genero = $_GET['genero'] ?? 'todos';
 $plataforma = $_GET['plataforma'] ?? 'todas';
@@ -56,9 +57,8 @@ ksort($plataformasOrdenadas);
 
 $ventasOrdenadas = $ventasSemana;
 asort($ventasOrdenadas);
-
 $timestamp = time();
-$fechaConsulta = date('d/m/Y H:i');
+$fechaConsulta = date('d/m/Y H:i', $timestamp);
 
 ?>
 <!doctype html>
@@ -107,7 +107,7 @@ $fechaConsulta = date('d/m/Y H:i');
         <button type="submit">Aplicar</button>
     </form>
 
-    <p>Resultados: <?= $totalVideojuegos ?>></p>
+    <p>Resultados: <?= $totalVideojuegos ?></p>
 
     <ul>
         <?php foreach ($resultados as $videojuego): ?>

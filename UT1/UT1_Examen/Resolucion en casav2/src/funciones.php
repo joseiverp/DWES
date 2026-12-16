@@ -79,7 +79,7 @@ function ordenarVideojuegos(array $videojuegos, string $criterio): array
 
             if ($criterio === 'precio') {
                 $intercambiar = $actual['precio'] > $siguiente['precio'];
-            } elseif ($criterio = 'puntuacion') {
+            } elseif ($criterio === 'puntuacion') {
                 $intercambiar = $actual['puntuacion'] < $siguiente['puntuacion'];
             } else {
                 $intercambiar = $actual['titulo'] > $siguiente['titulo'];
@@ -92,6 +92,5 @@ function ordenarVideojuegos(array $videojuegos, string $criterio): array
             }
         }
     }
-
     return $videojuegos;
 }
