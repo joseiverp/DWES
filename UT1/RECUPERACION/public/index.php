@@ -7,7 +7,7 @@ require_once __DIR__ . '/../src/funciones.php';
 
 $filtros = filtros($_GET);
 $filas = seleccionar(talleres(), $filtros, dia('2027-01-20'));
-$estado = estado()
+$estado = estado();
 ?>
 
 
